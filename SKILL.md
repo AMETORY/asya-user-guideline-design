@@ -1,0 +1,77 @@
+---
+name: asya-user-guideline
+description: Buat panduan pengguna aplikasi ASYA dari dokumentasi dan alur fitur, ambil screenshot menu/button/jendela, susun jadi satu Markdown, lalu ekspor ke DOCX dan PDF. Pakai saat diminta panduan pengguna, user guide, dokumentasi aplikasi, atau capture UI.
+---
+
+# asya-user-guideline
+
+Orkestrator untuk menghasilkan panduan pengguna. Ikuti enam langkah ini berurutan. Jangan menginstal dependency apa pun secara otomatis.
+
+Gaya respons mengikuti aturan proyek target bila ada (mis. `AGENTS.md`): jawaban/aksi pertama di baris pertama, tanpa pembuka basa-basi; kerja >1 langkah memakai daftar bernomor maksimal 5 item; tiap giliran sebut status.
+
+## Langkah 1. Parse argumen
+
+Terima argumen: `scope`, `app_url`, `out`, `format`. Default: `scope=all`, `app_url=http://localhost:5189`, `out=<target>/docs/user-guide`, `format=all`.
+
+- `scope=all` berarti seluruh modul; jika tidak, pisahkan dengan koma, mis. `payroll,crm`.
+- Ubah tiap nama modul jadi slug huruf kecil + dash.
+- `format` salah satu: `md`, `docx`, `pdf`, `all`.
+
+Sebut ringkas argumen yang dipakai sebelum lanjut.
+
+## Langkah 2. Preflight dependency
+
+Jalankan `bash scripts/check-deps.sh` dari direktori skill ini (lokasi alternatif: `<skill-dir>/scripts/check-deps.sh`).
+
+- Jika exit `1`: tampilkan baris `MISSING` beserta perintah installnya, lalu **berhenti**. Jangan lanjut ke langkah 3 dan jangan menjalankan perintah install itu sendiri.
+- Jika exit `0`: lanjut.
+
+Cek juga tool capture secara runtime: harus tersedia salah satu `browse`, `browser`, atau `playwright`. Jika tidak ada, berhenti dengan pesan yang menyebut ketiga nama itu.
+
+## Langkah 3. Discover — petakan modul dan layar
+
+Baca sumber yang ada:
+
+- `docs/` di proyek target (desain, spec, changelog).
+- `graphify-out/GRAPH_REPORT.md` bila ada.
+- GitNexus (`query` / `context` / `impact`) bila terindeks.
+- Fallback: telusuri `src/components/` dan route router untuk memetakan modul → halaman → komponen.
+
+Tulis `<out>/guide-plan.md`: daftar modul yang masuk `scope`, layar per modul, dan URL relatif untuk tiap layar. `guide-plan.md` tidak ikut diekspor.
+
+## Langkah 4. Capture — screenshot tiap layar
+
+Untuk tiap layar di `guide-plan.md`:
+
+1. Buka `app_url` + route layar memakai tool capture yang tersedia (`browse` / `browser` / `playwright`).
+2. Screenshot menu, button, atau jendela yang relevan.
+3. Simpan ke `<out>/assets/<slug-modul>/<slug-layar>.png` (path relatif terhadap `<out>`).
+4. Catat caption singkat dan urutan klik di `guide-plan.md`.
+
+Jangan menghasilkan panduan tanpa screenshot nyata. Jika sebuah layar tidak bisa dibuka, catat sebagai CATATAN di modul itu dan lanjut.
+
+## Langkah 5. Compile — susun Markdown
+
+Untuk tiap modul, salin `templates/guide.md` dan isi placeholder:
+
+- `{{MODULE}}` — nama modul.
+- `{{TUJUAN}}` — fungsi modul, 1–2 kalimat.
+- `{{PRASYARAT}}` — akses/permission yang dibutuhkan.
+- `{{LANGKAH}}` — daftar bernomor, satu aksi per langkah.
+- `{{SCREENSHOT}}` — `![caption](assets/<slug-modul>/<slug-layar>.png)`.
+- `{{CATATAN}}` — gotcha atau batasan.
+
+Gabungkan semua modul jadi `<out>/user-guide.md` dengan Daftar Isi di atas. Semua teks Bahasa Indonesia.
+
+## Langkah 6. Export — DOCX dan PDF
+
+Sesuai `format`:
+
+- `md`: cukup `user-guide.md`.
+- `docx`: `pandoc <out>/user-guide.md -o <out>/user-guide.docx`.
+- `pdf`: pakai skill `markdown-to-pdf` — jalankan `node <path-skill>/scripts/convert.cjs --input <out>/user-guide.md --output <out>/user-guide.pdf`. Path skill ditemukan saat runtime (mis. `~/.agents/skills/markdown-to-pdf`). Jika gagal, fallback `pandoc <out>/user-guide.md -o <out>/user-guide.pdf` dengan engine `wkhtmltopdf`.
+- `all`: lakukan ketiganya.
+
+`genoffice` boleh dipakai sebagai alternatif bila terinstal, tetapi bukan dependency wajib.
+
+Verifikasi: setiap file yang diminta harus ada di disk dan ukurannya bukan nol. Klaim selesai hanya setelah verifikasi ini lolos.
