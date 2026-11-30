@@ -1,6 +1,6 @@
 # asya-user-guideline
 
-Skill OpenCode untuk membuat panduan pengguna aplikasi ASYA secara otomatis: membaca dokumentasi dan alur fitur, mengambil tangkapan layar menu/button/jendela, menyusunnya jadi satu dokumen Markdown, lalu mengekspor ke DOCX dan PDF.
+Skill OpenCode untuk membuat panduan pengguna aplikasi web apa pun secara otomatis: membaca dokumentasi dan alur fitur, mengambil tangkapan layar menu/button/jendela, menyusunnya jadi satu dokumen Markdown, lalu mengekspor ke DOCX dan PDF. Nama skill adalah branding; dapat dipakai untuk proyek lain.
 
 ## Cara Install
 
