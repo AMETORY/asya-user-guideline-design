@@ -63,7 +63,7 @@ Skrip `scripts/check-deps.sh` memeriksa semua entri di bawah.
 | `markdown-to-pdf` + `node_modules/md-to-pdf` | Export PDF | `npx skills add anthropics/skills@markdown-to-pdf -g -y` lalu `npm install` di direktori skill |
 | `pandoc` (3.x) | Export DOCX & fallback PDF | `brew install pandoc` |
 | `wkhtmltopdf` atau `weasyprint` | Engine PDF | `brew install wkhtmltopdf` |
-| Salah satu skill penulis: `technical-writer` / `article-writing` (atau subagent `document-generator`) | Menyusun naskah panduan | `npx skills add <owner>/<repo>@<skill> -g -y` |
+| Salah satu: skill `technical-writer` / `article-writing`, atau subagent `document-generator` | Menyusun naskah panduan | `npx skills add <owner>/<repo>@<skill> -g -y` |
 | Salah satu skill capture/docs: `browser-qa` / `ui-demo` / `code-tour` | Memetakan flow & screenshot UI | `npx skills add <owner>/<repo>@<skill> -g -y` |
 
 ### Opsional
