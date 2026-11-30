@@ -67,11 +67,18 @@ Nama skill tetap `asya-user-guideline` sebagai branding, tetapi skill ini bisa d
 | `out` | `./docs/user-guide` | Direktori output |
 | `format` | `all` | `md`, `docx`, `pdf`, atau `all` |
 | `lang` | `id` | `id` = Bahasa Indonesia, `en` = English |
+| `name` | slug `<app>-<scope>` | Prefix unik semua file hasil. Hindari tabrakan antar request; berikan nilai berbeda untuk request dengan app+scope sama |
 
 Contoh proyek lain, hanya modul tertentu, Bahasa Inggris:
 
 ```
-/asya-user-guideline app=TokoKu app_url=http://localhost:3000 scope=orders,products out=./docs/user-guide format=all lang=en
+/asya-user-guideline app=TokoKu app_url=http://localhost:3000 scope=orders,products name=tokoku-orders out=./docs/user-guide format=all lang=en
+```
+
+Contoh request lain pada app+scope yang sama:
+
+```
+/asya-user-guideline app=ASYA scope=karyawan name=asya-karyawan-onboarding out=./docs/user-guide format=all
 ```
 
 Deteksi stack dilakukan otomatis dari marker proyek (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `*.csproj`, `pubspec.yaml`), jadi tidak terikat pada React.
@@ -104,23 +111,24 @@ Tool capture (`browse` / `browser` / `playwright` MCP) dicek saat runtime oleh s
 
 ```
 <out>/
-├── guide-plan.md              # daftar modul + layar yang akan dicapture (tidak diekspor)
-├── user-guide.md              # panduan gabungan + Daftar Isi
-├── user-guide.docx            # dari pandoc
-├── user-guide.pdf             # dari markdown-to-pdf
+├── <name>-guide-plan.md          # daftar modul + layar (tidak diekspor)
+├── <name>-user-guide.md          # panduan gabungan + Daftar Isi
+├── <name>-user-guide.docx        # dari pandoc
+├── <name>-user-guide.pdf         # dari markdown-to-pdf
 └── assets/
-    └── <slug-modul>/
-        └── <slug-layar>.png   # path relatif terhadap <out>
+    └── <name>/
+        └── <slug-modul>/
+            └── <slug-layar>.png  # path relatif terhadap <out>
 ```
 
 ## Alur Kerja
 
-1. Parse argumen (`scope`, `app_url`, `out`, `format`).
+1. Parse argumen (`app`, `app_url`, `scope`, `out`, `format`, `lang`, `name`).
 2. Preflight: jalankan `check-deps.sh`. Jika ada dependency wajib missing, tampilkan perintah install lalu **berhenti**.
-3. Discover: baca `docs/`, knowledge graph, dan/atau GitNexus → `guide-plan.md`.
-4. Capture: buka `app_url`, screenshot setiap menu/button/jendela ke `assets/<modul>/`.
-5. Compile: isi `templates/guide.md` per modul → `user-guide.md` + Daftar Isi.
-6. Export: `pandoc --resource-path=<out> <out>/user-guide.md -o <out>/user-guide.docx` → DOCX, `markdown-to-pdf` → PDF (fallback `pandoc --resource-path=<out>` + `wkhtmltopdf`). Flag `--resource-path` wajib agar screenshot relatif tidak hilang saat export dari cwd lain. Verifikasi file ada dan DOCX mengandung `word/media` sebelum klaim selesai.
+3. Discover: baca `docs/`, knowledge graph, dan/atau GitNexus → `<name>-guide-plan.md`.
+4. Capture: buka `app_url`, screenshot setiap menu/button/jendela ke `assets/<name>/<modul>/`.
+5. Compile: isi `templates/guide.md` per modul → `<name>-user-guide.md` + Daftar Isi.
+6. Export: `pandoc --resource-path=<out> <out>/<name>-user-guide.md -o <out>/<name>-user-guide.docx` → DOCX, `markdown-to-pdf` → PDF (fallback `pandoc --resource-path=<out>` + `wkhtmltopdf`). Flag `--resource-path` wajib agar screenshot relatif tidak hilang saat export dari cwd lain. Verifikasi file ada dan DOCX mengandung `word/media` sebelum klaim selesai.
 
 ## Publish ke GitHub
 

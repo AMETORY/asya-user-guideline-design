@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "asya-user-guideline",
-      "version": "1",
+      "version": "2",
       "files": [
         "SKILL.md",
         "scripts/check-deps.sh",

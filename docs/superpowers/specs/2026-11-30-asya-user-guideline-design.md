@@ -105,6 +105,10 @@ Skill dipindah ke `asya-user-guideline/` sebagai satu sumber kebenaran. `index.j
 
 Dokumentasi OpenCode: katalog membaca `index.json` dari base URL, mengunduh tiap file dari `<base>/<name>/<file>`, dan hanya me-refresh cache bila `version` berubah. Tests tetap di root repo (bukan bagian katalog). `tests/catalog_test.sh` memvalidasi manifest dan keberadaan file.
 
+## Amendment 2026-11-30 — penamaan per request
+
+Argumen `name` menentukan prefix unik semua artefak. Default: slug `<app>-<scope>`. File hasil: `<name>-guide-plan.md`, `<name>-user-guide.{md,docx,pdf}`, dan aset di `assets/<name>/<slug-modul>/<slug-layar>.png`. Tidak ada file generik `user-guide.md` lagi. Katalog `index.json` naik ke version `2` agar cache OpenCode me-refresh. Diuji `tests/naming_test.sh`.
+
 ## Verification
 
 1. Baseline: jalankan skenario "buat panduan modul Payroll" dengan subagent **tanpa** skill → catat kebiasaan buruk (tidak cek dependency, screenshot tidak konsisten).
