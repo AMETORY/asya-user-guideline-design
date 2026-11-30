@@ -180,7 +180,7 @@ Expected: exit 0 di mesin ini; `genoffice` tidak muncul sebagai MISSING required
 
 - [ ] **Step 2: Smoke export**
 
-Buat `/tmp/asya-guide-smoke/user-guide.md` dari template yang sudah diisi contoh 1 modul + path screenshot relatif; jalankan `pandoc /tmp/asya-guide-smoke/user-guide.md -o /tmp/asya-guide-smoke/user-guide.docx` dari cwd lain; jalankan converter PDF skill; assert kedua file ada dan nonzero size.
+Buat `/tmp/asya-guide-smoke/user-guide.md` dari template yang sudah diisi contoh 1 modul + path screenshot relatif (PNG asli); jalankan `pandoc --resource-path=/tmp/asya-guide-smoke /tmp/asya-guide-smoke/user-guide.md -o /tmp/asya-guide-smoke/user-guide.docx` dari cwd lain; jalankan converter PDF skill; assert kedua file ada, nonzero size, dan `unzip -l user-guide.docx | grep word/media` menemukan gambar embedded.
 
 - [ ] **Step 3: Verifikasi kepatuhan skill dengan subagent**
 

@@ -96,7 +96,7 @@ Tool capture (`browse` / `browser` / `playwright` MCP) dicek saat runtime oleh s
 3. Discover: baca `docs/`, knowledge graph, dan/atau GitNexus → `guide-plan.md`.
 4. Capture: buka `app_url`, screenshot setiap menu/button/jendela ke `assets/<modul>/`.
 5. Compile: isi `templates/guide.md` per modul → `user-guide.md` + Daftar Isi.
-6. Export: `pandoc` → DOCX, `markdown-to-pdf` → PDF (fallback `pandoc` + `wkhtmltopdf`). Verifikasi file ada sebelum klaim selesai.
+6. Export: `pandoc --resource-path=<out> <out>/user-guide.md -o <out>/user-guide.docx` → DOCX, `markdown-to-pdf` → PDF (fallback `pandoc --resource-path=<out>` + `wkhtmltopdf`). Flag `--resource-path` wajib agar screenshot relatif tidak hilang saat export dari cwd lain. Verifikasi file ada dan DOCX mengandung `word/media` sebelum klaim selesai.
 
 ## Publish ke GitHub
 

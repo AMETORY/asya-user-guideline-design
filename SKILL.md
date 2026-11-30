@@ -68,8 +68,8 @@ Gabungkan semua modul jadi `<out>/user-guide.md` dengan Daftar Isi di atas. Semu
 Sesuai `format`:
 
 - `md`: cukup `user-guide.md`.
-- `docx`: `pandoc <out>/user-guide.md -o <out>/user-guide.docx`.
-- `pdf`: pakai skill `markdown-to-pdf` — jalankan `node <path-skill>/scripts/convert.cjs --input <out>/user-guide.md --output <out>/user-guide.pdf`. Path skill ditemukan saat runtime (mis. `~/.agents/skills/markdown-to-pdf`). Jika gagal, fallback `pandoc <out>/user-guide.md -o <out>/user-guide.pdf` dengan engine `wkhtmltopdf`.
+- `docx`: `pandoc --resource-path=<out> <out>/user-guide.md -o <out>/user-guide.docx`. Flag `--resource-path` WAJIB agar path gambar relatif (`assets/...`) di-resolve terhadap direktori output, bukan cwd saat ini. Tanpa flag ini screenshot hilang dari DOCX tanpa error.
+- `pdf`: pakai skill `markdown-to-pdf` — jalankan `node <path-skill>/scripts/convert.cjs --input <out>/user-guide.md --output <out>/user-guide.pdf`. Path skill ditemukan saat runtime (mis. `~/.agents/skills/markdown-to-pdf`). Jika gagal, fallback `pandoc --resource-path=<out> <out>/user-guide.md -o <out>/user-guide.pdf` dengan engine `wkhtmltopdf`.
 - `all`: lakukan ketiganya.
 
 `genoffice` boleh dipakai sebagai alternatif bila terinstal, tetapi bukan dependency wajib.
