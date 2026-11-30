@@ -21,6 +21,8 @@ Tambahkan basis URL katalog ke `~/.config/opencode/opencode.jsonc` (atau `openco
 
 Jalankan `/reload` setelah mengubah config. Tidak perlu restart.
 
+Setiap kali file di `asya-user-guideline/` berubah, naikkan `version` di `index.json` agar OpenCode me-refresh cache.
+
 ### Opsi B — Copy / symlink lokal
 
 Source skill ada di direktori `asya-user-guideline/` di repo ini (bukan di root).
