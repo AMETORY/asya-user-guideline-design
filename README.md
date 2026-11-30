@@ -4,29 +4,47 @@ Skill OpenCode untuk membuat panduan pengguna aplikasi ASYA secara otomatis: mem
 
 ## Cara Install
 
-Skill ini bersifat orkestrator. Pasang `SKILL.md` ke salah satu direktori skill yang dikenali agent:
+Ada dua cara. Pilih salah satu.
+
+### Opsi A — HTTP catalog (direkomendasikan)
+
+Tambahkan basis URL katalog ke `~/.config/opencode/opencode.jsonc` (atau `opencode.jsonc` proyek). OpenCode mengunduh skill beserta `scripts/` dan `templates/` otomatis, dan meng-refresh cache saat `version` di `index.json` naik.
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://raw.githubusercontent.com/AMETORY/asya-user-guideline-design/main/"
+  ]
+}
+```
+
+Jalankan `/reload` setelah mengubah config. Tidak perlu restart.
+
+### Opsi B — Copy / symlink lokal
+
+Source skill ada di direktori `asya-user-guideline/` di repo ini (bukan di root).
 
 ```bash
 # OpenCode
 mkdir -p ~/.config/opencode/skills/asya-user-guideline
-cp SKILL.md ~/.config/opencode/skills/asya-user-guideline/SKILL.md
-cp -R scripts templates ~/.config/opencode/skills/asya-user-guideline/
+cp -R asya-user-guideline/. ~/.config/opencode/skills/asya-user-guideline/
 
 # Alias lintas runtime (Claude Code / Codex / Gemini)
-mkdir -p ~/.agents/skills/asya-user-guideline
+mkdir -p ~/.agents/skills
 ln -s ~/.config/opencode/skills/asya-user-guideline ~/.agents/skills/asya-user-guideline
 ```
 
-Atau tautkan langsung dari repo ini (mudah di-update):
+Atau tautkan langsung dari clone repo (mudah di-update):
 
 ```bash
-ln -s <path-repo-ini> ~/.config/opencode/skills/asya-user-guideline
+ln -s <path-repo-ini>/asya-user-guideline ~/.config/opencode/skills/asya-user-guideline
 ```
 
 Verifikasi:
 
 ```bash
-bash scripts/check-deps.sh
+bash asya-user-guideline/scripts/check-deps.sh
 ```
 
 Skrip hanya **melaporkan** dependency yang hilang dan perintah installnya — tidak pernah menginstal apa pun. Keluar kode `1` bila ada dependency wajib yang kurang.

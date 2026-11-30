@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "asya-user-guideline",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "scripts/check-deps.sh",
+        "templates/guide.md"
+      ]
+    }
+  ]
+}

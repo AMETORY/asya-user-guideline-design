@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 
-SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/scripts/check-deps.sh"
+SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/asya-user-guideline/scripts/check-deps.sh"
 ROOT_TEST="$(mktemp -d)"
 trap 'rm -rf "$ROOT_TEST"' EXIT
 

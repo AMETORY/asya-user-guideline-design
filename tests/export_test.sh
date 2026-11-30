@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SKILL="$ROOT/SKILL.md"
+SKILL="$ROOT/asya-user-guideline/SKILL.md"
 README="$ROOT/README.md"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 

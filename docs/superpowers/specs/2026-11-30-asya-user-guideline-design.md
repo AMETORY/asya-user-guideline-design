@@ -99,6 +99,12 @@ Nama skill tetap `asya-user-guideline` sebagai branding. Perilaku jadi generik:
 
 Diverifikasi dengan `tests/skill_test.sh` (RED sebelum edit, GREEN sesudah) + suite 4/4.
 
+## Amendment 2026-11-30 — HTTP catalog
+
+Skill dipindah ke `asya-user-guideline/` sebagai satu sumber kebenaran. `index.json` di root repo berisi manifest katalog OpenCode (`name`, `version`, `files` relatif terhadap direktori entry). Basis URL: `https://raw.githubusercontent.com/AMETORY/asya-user-guideline-design/main/`.
+
+Dokumentasi OpenCode: katalog membaca `index.json` dari base URL, mengunduh tiap file dari `<base>/<name>/<file>`, dan hanya me-refresh cache bila `version` berubah. Tests tetap di root repo (bukan bagian katalog). `tests/catalog_test.sh` memvalidasi manifest dan keberadaan file.
+
 ## Verification
 
 1. Baseline: jalankan skenario "buat panduan modul Payroll" dengan subagent **tanpa** skill → catat kebiasaan buruk (tidak cek dependency, screenshot tidak konsisten).

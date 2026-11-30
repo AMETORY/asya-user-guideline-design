@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -u
-TEMPLATE="$(cd "$(dirname "$0")/.." && pwd)/templates/guide.md"
+TEMPLATE="$(cd "$(dirname "$0")/.." && pwd)/asya-user-guideline/templates/guide.md"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 [ -f "$TEMPLATE" ] || fail "templates/guide.md belum ada"
