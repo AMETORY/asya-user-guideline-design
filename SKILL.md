@@ -1,6 +1,6 @@
 ---
 name: asya-user-guideline
-description: Buat panduan pengguna aplikasi ASYA dari dokumentasi dan alur fitur, ambil screenshot menu/button/jendela, susun jadi satu Markdown, lalu ekspor ke DOCX dan PDF. Pakai saat diminta panduan pengguna, user guide, dokumentasi aplikasi, atau capture UI.
+description: Buat panduan pengguna aplikasi web apa pun dari dokumentasi dan alur fitur, ambil screenshot menu/button/jendela, susun jadi satu Markdown, lalu ekspor ke DOCX dan PDF. Pakai saat diminta panduan pengguna, user guide, dokumentasi aplikasi, atau capture UI. Nama skill ini adalah branding; dapat dipakai untuk proyek apa pun.
 ---
 
 # asya-user-guideline
@@ -11,13 +11,16 @@ Gaya respons mengikuti aturan proyek target bila ada (mis. `AGENTS.md`): jawaban
 
 ## Langkah 1. Parse argumen
 
-Terima argumen: `scope`, `app_url`, `out`, `format`. Default: `scope=all`, `app_url=http://localhost:5189`, `out=<target>/docs/user-guide`, `format=all`.
+Terima argumen: `app`, `app_url`, `scope`, `out`, `format`, `lang`. Default: `app=ASYA` (branding), `app_url=http://localhost:5189`, `scope=all`, `out=<target>/docs/user-guide`, `format=all`, `lang=id`.
 
+- `app` = nama aplikasi yang dipakai sebagai judul panduan. Boleh diganti untuk proyek lain.
+- `app_url` = URL aplikasi yang akan dicapture. Default `http://localhost:5189` hanya berlaku bila `app=ASYA`. Jika `app` bukan ASYA dan `app_url` tidak diberikan, tanya satu pertanyaan singkat untuk URL aplikasi sebelum lanjut.
 - `scope=all` berarti seluruh modul; jika tidak, pisahkan dengan koma, mis. `payroll,crm`.
 - Ubah tiap nama modul jadi slug huruf kecil + dash.
 - `format` salah satu: `md`, `docx`, `pdf`, `all`.
+- `lang=id|en` menentukan bahasa panduan. `id` = Bahasa Indonesia, `en` = English.
 
-Sebut ringkas argumen yang dipakai sebelum lanjut.
+Sebut ringkas argumen yang dipakai sebelum lanjut. Nama skill tetap `asya-user-guideline` untuk branding apa pun proyeknya.
 
 ## Langkah 2. Preflight dependency
 
@@ -30,12 +33,15 @@ Cek juga tool capture secara runtime: harus tersedia salah satu `browse`, `brows
 
 ## Langkah 3. Discover — petakan modul dan layar
 
-Baca sumber yang ada:
+Deteksi dulu stack proyek dari marker yang ada di root: `package.json` (JS/TS), `pyproject.toml` atau `requirements.txt` (Python), `go.mod` (Go), `Cargo.toml` (Rust), `*.csproj` (.NET), `pubspec.yaml` (Flutter). Jangan asumsikan React.
+
+Baca sumber yang tersedia (pakai yang ada, lewati yang tidak ada):
 
 - `docs/` di proyek target (desain, spec, changelog).
 - `graphify-out/GRAPH_REPORT.md` bila ada.
 - GitNexus (`query` / `context` / `impact`) bila terindeks.
-- Fallback: telusuri `src/components/` dan route router untuk memetakan modul → halaman → komponen.
+- `AGENTS.md` / `CLAUDE.md` bila ada, untuk konvensi dan struktur lokal.
+- Fallback sesuai stack: telusuri direktori source dan definisi route untuk memetakan modul → halaman → komponen.
 
 Tulis `<out>/guide-plan.md`: daftar modul yang masuk `scope`, layar per modul, dan URL relatif untuk tiap layar. `guide-plan.md` tidak ikut diekspor.
 
@@ -61,7 +67,7 @@ Untuk tiap modul, salin `templates/guide.md` dan isi placeholder:
 - `{{SCREENSHOT}}` — `![caption](assets/<slug-modul>/<slug-layar>.png)`.
 - `{{CATATAN}}` — gotcha atau batasan.
 
-Gabungkan semua modul jadi `<out>/user-guide.md` dengan Daftar Isi di atas. Semua teks Bahasa Indonesia.
+Gabungkan semua modul jadi `<out>/user-guide.md` dengan Daftar Isi di atas. Judul dokumen memakai nilai `app`. Semua teks mengikuti `lang`: `id` → Bahasa Indonesia, `en` → English (termasuk judul bagian pada template).
 
 ## Langkah 6. Export — DOCX dan PDF
 

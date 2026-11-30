@@ -33,24 +33,28 @@ Skrip hanya **melaporkan** dependency yang hilang dan perintah installnya — ti
 
 ## Cara Pakai
 
-Panggil skill dengan argumen:
+Nama skill tetap `asya-user-guideline` sebagai branding, tetapi skill ini bisa dipakai untuk **proyek apa pun**. Panggil dengan argumen:
 
 ```
-/asya-user-guideline scope=all app_url=http://localhost:5189 out=./docs/user-guide format=all
+/asya-user-guideline app=ASYA scope=all app_url=http://localhost:5189 out=./docs/user-guide format=all lang=id
 ```
 
 | Argumen | Default | Keterangan |
 |---|---|---|
+| `app` | `ASYA` | Nama aplikasi untuk judul panduan; ganti untuk proyek lain |
+| `app_url` | `http://localhost:5189` | URL aplikasi yang akan dicapture. Default hanya untuk `app=ASYA`; untuk proyek lain wajib diisi (skill akan bertanya bila kosong) |
 | `scope` | `all` | `all` atau daftar modul dipisah koma, mis. `payroll,crm,inventory` |
-| `app_url` | `http://localhost:5189` | URL aplikasi yang akan dicapture |
 | `out` | `./docs/user-guide` | Direktori output |
 | `format` | `all` | `md`, `docx`, `pdf`, atau `all` |
+| `lang` | `id` | `id` = Bahasa Indonesia, `en` = English |
 
-Contoh hanya modul tertentu:
+Contoh proyek lain, hanya modul tertentu, Bahasa Inggris:
 
 ```
-/asya-user-guideline scope=payroll,crm out=./docs/panduan-kasir format=all
+/asya-user-guideline app=TokoKu app_url=http://localhost:3000 scope=orders,products out=./docs/user-guide format=all lang=en
 ```
+
+Deteksi stack dilakukan otomatis dari marker proyek (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `*.csproj`, `pubspec.yaml`), jadi tidak terikat pada React.
 
 ## Dependency
 

@@ -87,6 +87,18 @@ Cara pasang (copy/symlink SKILL.md ke skills directory), contoh invoke, matrix d
 - Path absolut ke `scripts/convert.cjs` dari skill `markdown-to-pdf` (ditemukan saat runtime, bukan hardcode).
 - Apakah `guide-plan.md` ikut diekspor ke PDF (default: tidak).
 
+## Amendment 2026-11-30 — generik untuk proyek lain
+
+Nama skill tetap `asya-user-guideline` sebagai branding. Perilaku jadi generik:
+
+- `description` tidak menyebut ASYA agar terpicu untuk proyek apa pun; branding hanya di `name`.
+- Argumen baru `app` (default `ASYA`, judul panduan) dan `lang` (`id`|`en`).
+- `app_url` default `http://localhost:5189` hanya untuk `app=ASYA`. Untuk proyek lain tanpa `app_url`, skill menanyakan satu pertanyaan singkat sebelum lanjut.
+- Discover mendeteksi stack dari marker (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `*.csproj`, `pubspec.yaml`) dan membaca `AGENTS.md`/`CLAUDE.md` bila ada; tidak mengasumsikan React.
+- Compile mengikuti `lang` untuk seluruh teks/header; judul memakai `app`.
+
+Diverifikasi dengan `tests/skill_test.sh` (RED sebelum edit, GREEN sesudah) + suite 4/4.
+
 ## Verification
 
 1. Baseline: jalankan skenario "buat panduan modul Payroll" dengan subagent **tanpa** skill → catat kebiasaan buruk (tidak cek dependency, screenshot tidak konsisten).
